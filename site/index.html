@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="شِفرة، لعبة ألغاز عربية تختبر ذكاءك في تحديات ممتعة.">
+<title>شِفرة | اختبر ذكاءك</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{--bg:#0c1422;--panel:#172438;--gold:#e5bd68;--muted:#aab6c8;--white:#f8f4e9}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#26344c,#0c1422 65%);color:var(--white);font-family:Cairo,Tahoma,sans-serif;min-height:100vh}
+header{max-width:1000px;margin:auto;padding:22px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:900}
+.logo{width:45px;height:45px;border-radius:14px;background:linear-gradient(145deg,#f4d58d,#a9792f);display:grid;place-items:center;color:#172033;font-size:25px}
+main{max-width:850px;margin:35px auto;padding:20px}
+.hero{text-align:center;padding:35px 20px 45px}
+.kicker{color:var(--gold);font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(45px,10vw,78px);margin:8px 0;color:var(--gold);line-height:1.3}
+h2{font-size:clamp(22px,5vw,34px);margin:8px 0}
+p{color:var(--muted);line-height:2}
+.art{width:min(100%,480px);margin:25px auto;padding:25px;border:1px solid #43516a;border-radius:28px;background:linear-gradient(145deg,#1d2d43,#111b2b);box-shadow:0 25px 80px #0008}
+.maze{width:100%;height:auto;display:block}
+.button{display:inline-block;margin:12px auto;padding:15px 35px;border-radius:15px;background:linear-gradient(135deg,#f3d58f,#bd8b3e);color:#172033;font-weight:900;text-decoration:none;border:0;font:inherit;cursor:pointer;box-shadow:0 8px 25px #bd8b3e44}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-top:35px}
+.feature{background:#172438;border:1px solid #33445d;border-radius:18px;padding:18px;text-align:center}
+.feature b{display:block;color:var(--gold);font-size:18px}
+footer{text-align:center;color:#7f8da2;padding:30px}
+#game{display:none;background:#172438;border:1px solid #354761;border-radius:24px;padding:22px;margin-top:25px}
+.top{display:flex;justify-content:space-between;gap:10px;color:var(--gold);font-weight:800}
+#question{font-size:24px;font-weight:800;text-align:center;margin:25px 0}
+#answer{width:100%;padding:15px;border-radius:12px;border:1px solid #52647e;background:#0c1422;color:white;font:inherit;text-align:center;font-size:20px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.small{background:#293b54;color:white;border:1px solid #52647e;border-radius:12px;padding:10px 18px;font:inherit;cursor:pointer}
+#message{text-align:center;min-height:35px;color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><span class="logo">ش</span> شِفرة</div>
+ <span class="kicker">لعبة ذكاء عربية</span>
+</header>
+<main>
+<section class="hero">
+ <div class="kicker">فكّر • اكتشف • تقدّم</div>
+ <h1>شِفرة</h1>
+ <h2>هل تستطيع حلّ اللغز؟</h2>
+ <p>رحلة من التفكير والاستنتاج والتحديات. اجمع العملات واستخدم التلميحات وافتح مراحل جديدة.</p>
+ <div class="art">
+  <svg class="maze" viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم متاهة ذهبية">
+   <defs><linearGradient id="g"><stop stop-color="#f6dfaa"/><stop offset="1" stop-color="#b17b32"/></linearGradient></defs>
+   <g fill="none" stroke="url(#g)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 190V40H170V90H95V150H230V35H390V190H300V130H350"/>
+    <path d="M70 190V120H140V170H195V115H270V70H345"/>
+    <path d="M25 75H75M300 190V160H260"/>
+   </g>
+   <circle cx="210" cy="110" r="26" fill="#e5bd68"/>
+   <path d="M202 110l6 7 13-16" fill="none" stroke="#172033" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+ </div>
+ 
+<a class="button"
+ href="https://github.com/GhayyathAI/Shifra/releases/latest/download/Shifra.apk">
+ تنزيل اللعبة الآن ⬇
+</a>
+<br>
+<button class="small" onclick="startGame()">جرّب الألغاز في الموقع</button>
+
+ <div class="features">
+  <div class="feature">🧩<b>مراحل متعددة</b><small>تحديات متدرجة</small></div>
+  <div class="feature">🪙<b>عملات</b><small>مكافآت وتلميحات</small></div>
+  <div class="feature">💡<b>تلميحات</b><small>ساعد تفكيرك</small></div>
+  <div class="feature">📱<b>اللعب دون إنترنت</b><small>في نسخة التطبيق</small></div>
+ </div>
+</section>
+<section id="game">
+ <div class="top"><span id="level">المرحلة 1</span><span id="coins">🪙 0</span></div>
+ <div id="question"></div>
+ <input id="answer" autocomplete="off" placeholder="اكتب إجابتك هنا">
+ <div class="actions">
+  <button class="button" onclick="checkAnswer()">تحقق</button>
+  <button class="small" onclick="hint()">تلميح 🪙</button>
+  <button class="small" onclick="nextLevel()">تجاوز تجريبي</button>
+ </div>
+ <p id="message"></p>
+</section>
+</main>
+<footer>شِفرة © 2026 — لعبة ألغاز عربية</footer>
+<script>
+const puzzles=[
+ {q:"ما الشيء الذي كلما أخذت منه كبر؟",a:"الحفرة",h:"تجده في الأرض."},
+ {q:"له أسنان ولا يعض، ما هو؟",a:"المشط",h:"تستخدمه لترتيب الشعر."},
+ {q:"ما الشيء الذي يكتب ولا يقرأ؟",a:"القلم",h:"أداة مدرسية."},
+ {q:"ما العدد التالي: 2، 4، 8، 16، ؟",a:"32",h:"كل عدد يساوي ضعف السابق."},
+ {q:"ما الشيء الذي يسمع بلا أذن ويتكلم بلا لسان؟",a:"الصدى",h:"يرد صوتك."},
+ {q:"ما عاصمة اليمن؟",a:"صنعاء",h:"مدينة تاريخية في اليمن."},
+ {q:"ما الشيء الذي له عين واحدة ولا يرى؟",a:"الإبرة",h:"تستخدم في الخياطة."},
+ {q:"أكمل النمط: 5، 10، 15، 20، ؟",a:"25",h:"أضف خمسة كل مرة."},
+ {q:"ما الشيء الذي يمشي بلا قدمين؟",a:"الوقت",h:"لا يتوقف عن المرور."},
+ {q:"ما الشهر الذي يحتوي على 28 يوماً؟",a:"كل الشهور",h:"فكّر في صياغة السؤال."},
+ {q:"ما الشيء الذي كلما زاد نقص؟",a:"العمر",h:"مرتبط بمرور الزمن."},
+ {q:"ما ناتج 9 × 7؟",a:"63",h:"سبعة أضعاف تسعة."}
+];
+let level=Number(localStorage.shifraLevel||1),coins=Number(localStorage.shifraCoins||0),solved=JSON.parse(localStorage.shifraSolved||"[]");
+const $=id=>document.getElementById(id);
+function current(){return puzzles[(level-1)%puzzles.length]}
+function render(){
+ $("level").textContent="المرحلة "+level+" / 1000";
+ $("coins").textContent="🪙 "+coins;
+ $("question").textContent=current().q;
+ $("answer").value="";
+ $("message").textContent="";
+}
+function save(){localStorage.shifraLevel=level;localStorage.shifraCoins=coins;localStorage.shifraSolved=JSON.stringify(solved)}
+function startGame(){$("game").style.display="block";render();$("game").scrollIntoView({behavior:"smooth"})}
+function checkAnswer(){
+ const a=$("answer").value.trim().replace(/[ًٌٍَُِّْـ]/g,"").toLowerCase();
+ const correct=current().a.toLowerCase();
+ if(a===correct){
+  if(!solved.includes(level)){solved.push(level);coins+=5}
+  $("message").textContent="إجابة صحيحة! أحسنت. +5 عملات";
+  save();setTimeout(()=>{if(level<1000)level++;save();render()},900);
+ }else $("message").textContent="ليست الإجابة الصحيحة، حاول مرة أخرى.";
+}
+function hint(){
+ if(coins<3){$("message").textContent="تحتاج إلى 3 عملات للحصول على تلميح.";return}
+ coins-=3;$("message").textContent="💡 "+current().h;save();$("coins").textContent="🪙 "+coins;
+}
+function nextLevel(){
+ $("message").textContent="التجاوز التجريبي لا يمنح عملات.";
+ if(level<1000){level++;save();render()}
+}
+render();
+</script>
+</body>
+</html>
